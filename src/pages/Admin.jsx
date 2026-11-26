@@ -263,7 +263,7 @@ function Photos({ draft, set, setStatus }) {
   );
 }
 
-export default function Admin() {
+export default function Admin({ username, onLogout }) {
   const [bikes, setBikes] = useState(null);
   const [loadError, setLoadError] = useState('');
   const [selectedId, setSelectedId] = useState(null);
@@ -281,19 +281,27 @@ export default function Admin() {
     window.scrollTo(0, 0);
   };
 
+  const loaded = useRef(false);
   const dirty = draft && JSON.stringify(draft) !== baseline;
   const isNew = selectedId === 'new';
 
   useEffect(() => {
-    document.title = 'Voltshark admin';
-    document.body.classList.remove('is-loading');
-    admin
-      .list()
-      .then((list) => {
-        setBikes(list);
-        if (list[0]) open(list[0]);
-      })
-      .catch((e) => setLoadError(e.error));
+    const load = () => {
+      setLoadError('');
+      admin
+        .list()
+        .then((list) => {
+          loaded.current = true;
+          setBikes(list);
+          if (list[0]) open(list[0]);
+        })
+        .catch((e) => setLoadError(e.error));
+    };
+    load();
+    // If the list failed because the session ended, fetch it again once the admin logs back in.
+    const onLogin = () => !loaded.current && load();
+    window.addEventListener('voltshark:admin-logged-in', onLogin);
+    return () => window.removeEventListener('voltshark:admin-logged-in', onLogin);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -415,6 +423,12 @@ export default function Admin() {
           </button>
         </nav>
         <a className="admin__site" href="/" target="_blank" rel="noreferrer">Open site ↗</a>
+        <div className="admin__user">
+          <span className="admin__who" title={`Logged in as ${username}`}>{username}</span>
+          <button type="button" className="abtn abtn--ghost admin__logout" onClick={() => (!dirty || window.confirm('You have unsaved changes. Log out anyway?')) && onLogout()}>
+            Log out
+          </button>
+        </div>
       </header>
 
       {loadError && (
@@ -448,7 +462,6 @@ export default function Admin() {
               )}
             </nav>
             <button type="button" className="abtn abtn--ghost admin__add" onClick={() => choose(null)}>+ Add a model</button>
-            <p className="admin__warn">The admin has no login yet. Add one before the site goes public.</p>
           </aside>
 
           {draft && (

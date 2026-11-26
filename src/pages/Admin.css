@@ -18,6 +18,10 @@
 .admin__logo .logo__shark { font-size: 24px; }
 .admin__tag { padding: 3px 10px; border-radius: 6px; background: var(--gold); color: var(--black); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .admin__site { margin-left: auto; font-size: 14px; color: var(--asphalt); text-decoration: none; }
+.admin__user { display: flex; align-items: center; gap: 10px; }
+.admin__who { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+.admin__who::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #4fd18b; box-shadow: 0 0 8px #4fd18b; }
+.admin__logout { min-height: 36px; padding: 0 14px; font-size: 13px; }
 .admin__site:hover { color: var(--strip); }
 .admin__layout[hidden] { display: none; }
 .admin__load-error { display: grid; justify-items: start; gap: 12px; max-width: 520px; margin: 48px auto; padding: 0 var(--gutter); color: #ff8a8e; }
@@ -257,6 +261,9 @@
   .agrid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
+  .admin__bar { gap: 8px; }
+  .admin__bar .admin__tag, .admin__who { display: none; }
+  .admin__user { margin-left: auto; }
   .agrid, .agrid--3 { grid-template-columns: 1fr; }
   .apreview { grid-template-columns: repeat(3, minmax(0, 76px)); }
   .acard__head { display: grid; }

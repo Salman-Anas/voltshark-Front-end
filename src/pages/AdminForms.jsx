@@ -128,6 +128,11 @@ export default function AdminForms({ active, onNewCount }) {
   }, [active, load]);
 
   useEffect(() => {
+    window.addEventListener('voltshark:admin-logged-in', load);
+    return () => window.removeEventListener('voltshark:admin-logged-in', load);
+  }, [load]);
+
+  useEffect(() => {
     if (orders) onNewCount?.(orders.filter((o) => o.status === 'new').length);
   }, [orders, onNewCount]);
 

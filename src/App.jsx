@@ -11,7 +11,7 @@ import Picker from './components/Picker.jsx';
 import Footer from './components/Footer.jsx';
 import BikePage from './pages/BikePage.jsx';
 
-const Admin = lazy(() => import('./pages/Admin.jsx'));
+const Admin = lazy(() => import('./pages/AdminGate.jsx'));
 
 function Missing() {
   return (

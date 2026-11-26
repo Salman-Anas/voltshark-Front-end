@@ -1,0 +1,83 @@
+.savings { padding: clamp(96px, 14vh, 160px) 0; background: var(--graphite); border-block: 1px solid var(--line); }
+.savings__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.savings__controls { display: grid; gap: 28px; }
+
+.savings__slider { display: grid; gap: 14px; }
+.savings__slider label { display: flex; justify-content: space-between; color: var(--asphalt); font-size: 15px; }
+.savings__slider output { font-family: var(--font-display); font-weight: 800; font-size: 28px; color: var(--headlamp); line-height: 1; }
+.savings input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--gold) var(--fill), rgba(255, 255, 255, 0.1) var(--fill));
+  cursor: pointer;
+}
+.savings input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--strip);
+  border: 6px solid var(--black);
+  box-shadow: 0 0 0 1px var(--strip), 0 0 18px rgba(255, 213, 140, 0.7);
+}
+.savings input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--strip);
+  border: 6px solid var(--black);
+  box-shadow: 0 0 0 1px var(--strip), 0 0 18px rgba(255, 213, 140, 0.7);
+}
+.savings__prices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.savings .field input { background: var(--black); }
+
+.savings__result {
+  display: grid;
+  gap: 28px;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 24px;
+  background: var(--black);
+  border: 1px solid var(--line);
+}
+.savings__label { color: var(--asphalt); }
+.savings__big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; font-family: var(--font-display); font-weight: 900; line-height: 1; }
+.savings__cur { font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--gold); }
+.savings__per { font-family: var(--font-body); font-weight: 400; font-size: 16px; color: var(--asphalt); }
+
+.odo { display: inline-flex; font-size: clamp(4rem, 9vw, 7.5rem); font-variant-numeric: tabular-nums; color: var(--headlamp); }
+.odo__col { display: inline-block; height: 1em; overflow: hidden; }
+.odo__strip { display: grid; transition: transform 0.8s cubic-bezier(0.3, 1.4, 0.4, 1); }
+.odo__strip span { height: 1em; line-height: 1; }
+.odo__sep { line-height: 1; }
+
+.savings__bars { display: grid; gap: 14px; }
+.savings__bar { display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center; font-size: 14px; color: var(--asphalt); }
+.savings__bar strong { font-weight: 600; color: var(--headlamp); font-variant-numeric: tabular-nums; min-width: 9ch; text-align: right; }
+.savings__track { height: 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.savings__fill { display: block; height: 100%; border-radius: 10px; transform-origin: left; transition: transform 0.7s var(--ease); }
+.savings__fill--petrol { background: var(--red); }
+.savings__fill--ev { background: var(--gold); }
+.savings__note { font-size: 14px; color: var(--asphalt); }
+
+/* Phones: tighter spacing so the whole calculator fits on one screen. */
+@media (max-width: 860px) {
+  .savings { min-height: 100svh; display: grid; align-items: center; padding: 84px 0 24px; }
+  .savings__grid { grid-template-columns: 1fr; gap: 20px; }
+  .savings__controls { gap: 16px; }
+  .savings__controls h2 { font-size: 2.6rem; }
+  .savings__controls .lede { font-size: 14px; }
+  .savings__slider { gap: 10px; }
+  .savings__prices { gap: 10px; }
+  .savings .field { gap: 4px; }
+  .savings .field label { font-size: 13px; }
+  .savings .field input { min-height: 44px; padding: 8px 12px; }
+  .savings__result { gap: 14px; padding: 18px; border-radius: 18px; }
+  .savings__big { gap: 8px; }
+  .odo { font-size: 3.4rem; }
+  .savings__bars { gap: 10px; }
+  .savings__bar { grid-template-columns: 80px 1fr auto; gap: 10px; font-size: 13px; }
+  .savings__note { font-size: 12px; line-height: 1.5; }
+}

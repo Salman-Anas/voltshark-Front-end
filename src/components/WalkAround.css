@@ -1,0 +1,64 @@
+.walk { position: relative; height: 100svh; overflow: hidden; background: var(--black); touch-action: pan-y; }
+.walk__frame { position: absolute; inset: 0; z-index: 0; }
+.walk__shot { position: absolute; inset: 0; margin: 0; overflow: hidden; }
+.walk__shot img { width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.walk__shade {
+  z-index: 3;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 70%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 35%);
+}
+.walk__overlay {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-inline: calc(var(--gutter) + 84px);
+  padding-bottom: clamp(40px, 9vh, 96px);
+}
+.walk__copies { display: grid; max-width: 560px; }
+.walk__copy { grid-area: 1 / 1; display: grid; gap: 20px; align-content: end; }
+.walk__copy .lede { color: rgba(243, 238, 228, 0.78); }
+.walk__dial { display: grid; justify-items: center; gap: 10px; font-size: 13px; color: var(--asphalt); flex: none; }
+.walk__dial svg { width: 104px; height: 104px; }
+.walk__dial-ring { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 4; }
+.walk__dial-needle { transition: transform 0.8s var(--ease); }
+.walk__dial-needle path { fill: var(--gold); }
+.walk__dial-needle line { stroke: var(--gold); stroke-width: 1; opacity: 0.5; }
+.walk__dial-bike { fill: none; stroke: var(--headlamp); stroke-width: 1.5; }
+
+
+.walk__arrow { position: absolute; top: 50%; z-index: 3; translate: 0 -50%; }
+.walk__arrow--prev { left: var(--gutter); }
+.walk__arrow--next { right: var(--gutter); }
+
+.walk__count { display: flex; align-items: center; gap: 14px; margin-top: 28px; font-size: 13px; color: var(--asphalt); font-variant-numeric: tabular-nums; }
+.walk__count strong { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--gold); }
+.walk__bars { display: flex; gap: 6px; }
+.walk__bars span { width: 28px; height: 2px; border-radius: 2px; background: var(--line-strong); transition: background 0.4s var(--ease), width 0.4s var(--ease); }
+.walk__bars span.is-on { width: 48px; background: var(--gold); }
+
+/* Phones: the photo sits in a landscape frame (whole bike visible) with the text underneath,
+   instead of a full-screen crop that only shows a slice of the bike. */
+@media (max-width: 700px) {
+  .walk { height: auto; padding-top: 76px; }
+  .walk__frame { position: relative; inset: auto; aspect-ratio: 16 / 10; }
+  .walk__shot::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    background: var(--bg) center / cover;
+    filter: blur(28px) brightness(0.35) saturate(0.8);
+  }
+  .walk__shot img { position: relative; object-fit: contain; }
+  .walk__shade { background: linear-gradient(0deg, #000 0%, transparent 18%); }
+  .walk__overlay { height: auto; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 20px var(--gutter) 56px; }
+  .walk__copy { gap: 12px; align-content: start; }
+  .walk__copy h2 { font-size: 2.4rem; }
+  .walk__count { margin-top: 20px; }
+  .walk__arrow { top: calc(76px + 31.25vw); }
+}

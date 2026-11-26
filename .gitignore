@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output (Vercel builds it)
+dist/
+
+# Local environment files (set VITE_API_URL in Vercel instead)
+.env
+.env.*
+!.env.example
+
+# Vercel CLI
+.vercel
+
+# Logs and OS files
+npm-debug.log*
+*.log
+.DS_Store

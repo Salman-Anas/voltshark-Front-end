@@ -1,0 +1,23 @@
+.ticker {
+  overflow: hidden;
+  padding: 26px 0;
+  border-block: 1px solid var(--line);
+  background: var(--black);
+}
+.ticker__track { display: flex; width: max-content; will-change: transform; }
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 0.5em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(243, 238, 228, 0.5);
+}
+.ticker__item:nth-child(odd) { color: var(--headlamp); -webkit-text-stroke: 0; }
+.ticker__bolt { width: 0.6em; height: 0.6em; fill: var(--gold); flex: none; }

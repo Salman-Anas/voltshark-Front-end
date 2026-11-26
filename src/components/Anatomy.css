@@ -1,0 +1,66 @@
+.anatomy { padding: clamp(96px, 14vh, 160px) 0; }
+.anatomy__head { display: grid; gap: 24px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: end; margin-bottom: 56px; }
+
+.anatomy__stage { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(260px, 1fr); gap: 40px; align-items: center; }
+.anatomy__figure { position: relative; margin: 0; }
+.anatomy__figure img {
+  width: 100%;
+  border-radius: 6px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 85% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 85% at 50% 50%, #000 60%, transparent 100%);
+}
+
+.anatomy__dot {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.anatomy__dot span {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--strip);
+  box-shadow: 0 0 0 4px rgba(255, 213, 140, 0.18), 0 0 16px 2px rgba(255, 213, 140, 0.6);
+  transition: transform 0.3s var(--ease), background 0.3s;
+}
+.anatomy__dot span::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid var(--strip);
+  animation: ping 2s var(--ease) infinite;
+}
+.anatomy__dot.is-active span { background: var(--red); transform: scale(1.25); box-shadow: 0 0 0 5px rgba(224, 36, 44, 0.25), 0 0 22px 4px rgba(224, 36, 44, 0.6); }
+.anatomy__dot.is-active span::after { border-color: var(--red); }
+@keyframes ping { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+
+.anatomy__panel { display: grid; gap: 32px; }
+.anatomy__panel-inner { display: grid; gap: 14px; min-height: 170px; align-content: start; padding-left: 20px; border-left: 2px solid var(--red); }
+.anatomy__panel-inner p { color: var(--asphalt); }
+.anatomy__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.anatomy__list button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  font-size: 14px;
+  color: var(--asphalt);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.anatomy__list button:hover { color: var(--headlamp); border-color: var(--line-strong); }
+.anatomy__list button.is-active { color: var(--black); background: var(--headlamp); border-color: var(--headlamp); }
+
+@media (max-width: 960px) {
+  .anatomy__head, .anatomy__stage { grid-template-columns: 1fr; }
+  .anatomy__dot span { width: 11px; height: 11px; }
+}

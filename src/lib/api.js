@@ -1,4 +1,5 @@
-const BASE = import.meta.env.VITE_API_URL ?? '';
+// Backend address, e.g. https://voltshark-api.onrender.com (a trailing slash is tolerated).
+const BASE = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
 const TOKEN_KEY = 'voltshark-admin-token';
 
 // The admin login token. Kept in localStorage so a refresh doesn't log the admin out; the server ends it after 12 hours.
@@ -34,7 +35,13 @@ async function request(method, path, body) {
   } catch {
     throw { error: 'Could not reach the server. Check your connection and try again.' };
   }
-  const data = await res.json().catch(() => ({}));
+  const isJson = res.headers.get('content-type')?.includes('application/json');
+  const data = isJson ? await res.json().catch(() => ({})) : {};
+  // A web page instead of JSON means the request never reached the API (usually VITE_API_URL is missing).
+  if (res.ok && !isJson) {
+    console.error(`Expected JSON from ${BASE || window.location.origin}${path}. Is VITE_API_URL set to the backend address?`);
+    throw { error: 'Could not reach the server. Try again in a minute.' };
+  }
   // A rejected login token anywhere in the admin: ask the admin to log in again.
   if (res.status === 401 && isAdmin && path !== '/api/admin/login') {
     setToken(null);
@@ -48,7 +55,11 @@ async function request(method, path, body) {
 export const assetUrl = (url) => (url?.startsWith('/uploads/') ? `${BASE}${url}` : url);
 
 export const placeOrder = (order) => request('POST', '/api/orders', order);
-export const getBikes = () => request('GET', '/api/bikes');
+export const getBikes = async () => {
+  const bikes = await request('GET', '/api/bikes');
+  if (!Array.isArray(bikes)) throw { error: 'Could not load the bikes. Try again in a minute.' };
+  return bikes;
+};
 
 export const admin = {
   login: async (username, password) => {

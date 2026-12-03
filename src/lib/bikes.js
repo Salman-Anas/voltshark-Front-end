@@ -25,6 +25,8 @@ export function batteryKwh(battery = '') {
 }
 
 export const fullName = (bike) => `Voltshark ${bike.name}`;
+// CSS variables for a colour swatch: main colour plus an optional stripe colour.
+export const swatchStyle = (c) => ({ '--c': c.hex, '--c2': c.accent || c.hex });
 export const images = (bike) => (bike.images ?? []).map((i) => ({ ...i, url: assetUrl(i.url) }));
 export const coverImage = (bike) => images(bike)[0] ?? null;
 export const imageOfKind = (bike, kind) => images(bike).find((i) => i.kind === kind) ?? null;

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { admin, getToken, setToken } from '../lib/api.js';
 import Admin from './Admin.jsx';
 import AdminLogin from './AdminLogin.jsx';
+import { setPageMeta } from '../lib/seo.js';
 
 // Shows the login screen until the admin is logged in. If the session ends later (expiry or logout elsewhere),
 // the admin stays on screen behind a login overlay so unsaved edits aren't lost.
@@ -11,7 +12,7 @@ export default function AdminGate() {
   const [expired, setExpired] = useState(false);
 
   useEffect(() => {
-    document.title = 'Voltshark admin';
+    setPageMeta({ title: 'Voltshark admin', description: 'Voltshark admin panel.', path: '/admin', noindex: true });
     document.body.classList.remove('is-loading');
     if (state !== 'checking') return;
     admin

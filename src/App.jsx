@@ -4,6 +4,7 @@ import { ScrollTrigger } from './lib/motion.js';
 import { matchRoute, navigate, usePath } from './lib/router.js';
 import { getBikes } from './lib/api.js';
 import { coverImage } from './lib/bikes.js';
+import { setPageMeta, HOME_TITLE, homeDescription, homeJsonLd } from './lib/seo.js';
 import Loader from './components/Loader.jsx';
 import Cursor from './components/Cursor.jsx';
 import Nav from './components/Nav.jsx';
@@ -48,10 +49,17 @@ function Site({ route, path }) {
 
   useLayoutEffect(() => {
     scrollToTop();
-    if (route.page === 'picker') document.title = 'Voltshark | Electric motorcycles';
+    if (route.page === 'missing') setPageMeta({ title: 'Page not found | Voltshark', description: 'That page does not exist.', path: path, noindex: true });
   }, [path, route.page]);
 
   const bike = route.page === 'bike' ? bikes?.find((b) => b.slug === route.slug) : null;
+
+  useEffect(() => {
+    if (route.page === 'picker') setPageMeta({ title: HOME_TITLE, description: homeDescription(bikes ?? []), path: '/', jsonLd: bikes ? homeJsonLd(bikes) : null });
+  }, [route.page, bikes]);
+  useEffect(() => {
+    if (route.page === 'bike' && bikes && !bike) setPageMeta({ title: 'Model not found | Voltshark', description: 'That model does not exist.', path, noindex: true });
+  }, [route.page, bikes, bike, path]);
 
   // The loader waits for the images the first screen needs.
   const assets = useMemo(() => {
@@ -74,7 +82,7 @@ function Site({ route, path }) {
       <Cursor />
       <Nav bikes={bikes ?? []} bike={bike} />
       {page}
-      <Footer bike={bike} />
+      <Footer />
     </>
   );
 }

@@ -12,6 +12,8 @@ import Savings from '../components/Savings.jsx';
 import Gallery from '../components/Gallery.jsx';
 import OrderDialog from '../components/OrderDialog.jsx';
 import { ModelCard, scaleFor } from '../components/Picker.jsx';
+import SectionBoundary from '../components/SectionBoundary.jsx';
+import { setPageMeta, bikeTitle, bikeDescription, bikeJsonLd, coverFor } from '../lib/seo.js';
 import './BikePage.css';
 
 function OtherModels({ bikes, current }) {
@@ -45,25 +47,25 @@ export default function BikePage({ bike, bikes, ready }) {
   const hasPower = bike.images.some((i) => i.kind === 'battery' || i.kind === 'motor');
 
   useEffect(() => {
-    document.title = `Voltshark ${bike.name} | Electric motorcycle`;
+    setPageMeta({ title: bikeTitle(bike), description: bikeDescription(bike), path: `/bikes/${bike.slug}`, image: coverFor(bike), jsonLd: bikeJsonLd(bike) });
     const id = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(id);
   }, [bike]);
 
   return (
     <main>
-      <Hero bike={bike} ready={ready} />
-      <Ticker bike={bike} />
-      <RideDash bike={bike} />
-      {hasWalk && <WalkAround bike={bike} />}
-      {hasAnatomy && <Anatomy bike={bike} />}
-      {hasPower && <Powertrain bike={bike} />}
-      <Specs bike={bike} />
-      <Buy bike={bike} />
-      <Savings bike={bike} />
-      {bike.images.length > 1 && <Gallery bike={bike} />}
-      <OrderDialog bike={bike} />
-      <OtherModels bikes={bikes} current={bike} />
+      <SectionBoundary name="Hero"><Hero bike={bike} ready={ready} /></SectionBoundary>
+      <SectionBoundary name="Ticker"><Ticker bike={bike} /></SectionBoundary>
+      <SectionBoundary name="RideDash"><RideDash bike={bike} /></SectionBoundary>
+      {hasWalk && <SectionBoundary name="WalkAround"><WalkAround bike={bike} /></SectionBoundary>}
+      {hasAnatomy && <SectionBoundary name="Anatomy"><Anatomy bike={bike} /></SectionBoundary>}
+      {hasPower && <SectionBoundary name="Powertrain"><Powertrain bike={bike} /></SectionBoundary>}
+      <SectionBoundary name="Specs"><Specs bike={bike} /></SectionBoundary>
+      <SectionBoundary name="Buy"><Buy bike={bike} /></SectionBoundary>
+      <SectionBoundary name="Savings"><Savings bike={bike} /></SectionBoundary>
+      {bike.images.length > 1 && <SectionBoundary name="Gallery"><Gallery bike={bike} /></SectionBoundary>}
+      <SectionBoundary name="OrderDialog"><OrderDialog bike={bike} /></SectionBoundary>
+      <SectionBoundary name="OtherModels"><OtherModels bikes={bikes} current={bike} /></SectionBoundary>
     </main>
   );
 }

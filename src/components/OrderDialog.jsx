@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { gsap, prefersReducedMotion } from '../lib/motion.js';
 import { stopScroll, resumeScroll } from '../lib/scroll.js';
 import { placeOrder } from '../lib/api.js';
-import { formatPrice, OPTION_LABELS } from '../lib/bikes.js';
+import { formatPrice, OPTION_LABELS, swatchStyle } from '../lib/bikes.js';
 import './OrderDialog.css';
 
 const EMPTY = { name: '', phone: '', email: '', quantity: 1, city: '', address: '' };
@@ -208,7 +208,7 @@ export default function OrderDialog({ bike }) {
               <p className="order__summary">
                 {color && (
                   <span className="order__color">
-                    <span style={{ '--c': color.hex }} aria-hidden="true" />
+                    <span style={swatchStyle(color)} aria-hidden="true" />
                     {color.name}
                   </span>
                 )}

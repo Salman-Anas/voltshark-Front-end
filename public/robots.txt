@@ -1,0 +1,6 @@
+# Rewritten at build time by scripts/prerender.mjs with the real site address.
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://voltsharkofficial.com/sitemap.xml

@@ -15,6 +15,7 @@ const max = (bikes, k) => Math.max(...bikes.map((b) => Number(b[k]) || 0), 1);
 
 // Count every [data-count] inside `scope` up from zero.
 export function countUp(tl, scope, at = 0, duration = 1.4) {
+  if (!scope) return;
   scope.querySelectorAll('[data-count]').forEach((el) => {
     const end = Number(el.dataset.count);
     const dec = Number(el.dataset.decimals || 0);
@@ -232,7 +233,7 @@ export default function Picker({ bikes, ready }) {
           <p className="lede">No petrol and no oil changes, whichever you choose. Tap a bike to see it up close, take it for a spin on the dash and check what's in stock.</p>
         </div>
 
-        <div className="picker__rail" ref={rail} onScroll={onScroll} style={{ '--count': bikes.length }}>
+        <div className={`picker__rail${bikes.length >= 4 ? ' picker__rail--many' : ''}`} ref={rail} onScroll={onScroll} style={{ '--count': bikes.length }}>
           {bikes.map((b, i) => <ModelCard key={b._id} bike={b} index={i} scale={scale} />)}
         </div>
 

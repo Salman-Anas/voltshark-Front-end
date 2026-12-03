@@ -214,6 +214,7 @@ function Photos({ draft, set, setStatus }) {
     const gone = photos[i];
     set('images', photos.filter((_, j) => j !== i));
     if (draft.anatomy.image === gone.url) set('anatomy', { image: '', hotspots: [] });
+    set('colors', (colors) => colors.map((c) => (c.image === gone.url ? { ...c, image: '' } : c)));
   };
 
   return (
@@ -573,18 +574,33 @@ export default function Admin({ username, onLogout }) {
 
               <Card
                 title="Colours"
-                intro="Shown as swatches on the model page and offered in the booking form."
-                aside={<button type="button" className="abtn abtn--ghost" onClick={() => set('colors', [...draft.colors, { name: '', hex: '#e2a93b' }])}>+ Add colour</button>}
+                intro="Shown as swatches on the model page and offered in the order form. Give a colour a stripe colour to show a split swatch, and a photo to switch the bike picture when someone taps it."
+                aside={<button type="button" className="abtn abtn--ghost" onClick={() => set('colors', [...draft.colors, { name: '', hex: '#e2a93b', accent: '', image: '' }])}>+ Add colour</button>}
               >
                 {errors.colors && <p className="afield__error">{errors.colors}</p>}
                 {draft.colors.length ? (
                   <ul className="acolors">
                     {draft.colors.map((c, i) => (
                       <li key={i}>
-                        <label className="acolors__swatch" style={{ '--c': c.hex }}>
-                          <input type="color" value={c.hex} onChange={(e) => set(`colors.${i}.hex`, e.target.value)} aria-label={`Colour ${i + 1}`} />
-                        </label>
+                        <div className="acolors__pair">
+                          <label className="acolors__swatch" style={{ '--c': c.hex, '--c2': c.accent || c.hex }} title="Main colour">
+                            <input type="color" value={c.hex} onChange={(e) => set(`colors.${i}.hex`, e.target.value)} aria-label={`Colour ${i + 1}`} />
+                          </label>
+                          <label className={`acolors__accent${c.accent ? '' : ' is-empty'}`} style={{ '--c2': c.accent || '#000000' }} title="Stripe colour (optional)">
+                            <input type="color" value={c.accent || '#d4a640'} onChange={(e) => set(`colors.${i}.accent`, e.target.value)} aria-label={`Colour ${i + 1} stripe colour`} />
+                            {!c.accent && <span aria-hidden="true">+</span>}
+                          </label>
+                          {c.accent && (
+                            <button type="button" className="acolors__clear" onClick={() => set(`colors.${i}.accent`, '')} aria-label={`Remove stripe colour from colour ${i + 1}`}>×</button>
+                          )}
+                        </div>
                         <input value={c.name} placeholder="Colour name" maxLength={40} onChange={(e) => set(`colors.${i}.name`, e.target.value)} aria-label={`Colour ${i + 1} name`} />
+                        <select value={c.image || ''} onChange={(e) => set(`colors.${i}.image`, e.target.value)} aria-label={`Photo for colour ${i + 1}`}>
+                          <option value="">No photo</option>
+                          {draft.images.map((p, j) => (
+                            <option key={`${p.url}-${j}`} value={p.url}>{p.title || `Photo ${j + 1}`} ({p.url.split('/').pop()})</option>
+                          ))}
+                        </select>
                         <button type="button" className="abtn abtn--ghost abtn--danger" onClick={() => set('colors', draft.colors.filter((_, j) => j !== i))}>Remove</button>
                       </li>
                     ))}

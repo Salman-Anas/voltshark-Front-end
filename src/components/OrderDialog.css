@@ -54,7 +54,7 @@ html.has-dialog { overflow: hidden; }
   font-weight: 600;
   color: var(--asphalt);
 }
-.order__color span { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--line-strong); }
+.order__color span { width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--c) 0 56%, var(--c2, var(--c)) 56% 100%); box-shadow: 0 0 0 1px var(--line-strong); }
 
 .order__form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .order__wide { grid-column: 1 / -1; }

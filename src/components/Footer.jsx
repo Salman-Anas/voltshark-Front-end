@@ -6,7 +6,7 @@ import './Footer.css';
 
 const SLOGAN = 'Ride more';
 
-export default function Footer({ bike }) {
+export default function Footer() {
   const root = useRef(null);
 
   useGSAP(
@@ -57,7 +57,7 @@ export default function Footer({ bike }) {
 
       <div className="wrap footer__bottom">
         <Logo />
-        <p>© {new Date().getFullYear()} Voltshark{bike ? `. ${bike.name}` : ''}. Electric motorcycles.</p>
+        <p>© {new Date().getFullYear()} Voltshark (Volt Shark) electric motorcycles, Pakistan · voltsharkofficial.com</p>
       </div>
     </footer>
   );

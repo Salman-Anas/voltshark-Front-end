@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP } from '../lib/motion.js';
-import { formatDate, formatPrice } from '../lib/bikes.js';
+import { formatDate, formatPrice, swatchStyle } from '../lib/bikes.js';
+import { assetUrl } from '../lib/api.js';
 import { countUp } from './Picker.jsx';
 import { openOrder } from './OrderDialog.jsx';
 import './Buy.css';
@@ -62,17 +63,25 @@ export default function Buy({ bike }) {
   const root = useRef(null);
   const [color, setColor] = useState(bike.colors[0]?.name ?? '');
   const options = optionsFor(bike);
+  const colorPhotos = bike.colors.filter((c) => c.image);
+  const shownPhoto = colorPhotos.find((c) => c.name === color) ?? colorPhotos[0];
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: '.buy__cards', start: 'top 80%' } });
-        tl.from('.buy__card', { y: 80, autoAlpha: 0, rotationX: -12, transformPerspective: 900, duration: 1, stagger: 0.12, ease: 'expo.out' })
-          .from('.buy__days-fill', { scaleX: 0, duration: 1.4, ease: 'expo.out' }, 0.4)
-          .add(() => root.current?.classList.add('is-lit'), 0.6);
-        countUp(tl, root.current.querySelector('.buy__cards'), 0.3, 1.2);
-        gsap.from('.buy__swatch', { y: 20, autoAlpha: 0, stagger: 0.06, duration: 0.6, ease: 'back.out(2)', scrollTrigger: { trigger: '.buy__colors', start: 'top 90%' } });
+        const cards = root.current.querySelector('.buy__cards');
+        if (cards) {
+          const tl = gsap.timeline({ scrollTrigger: { trigger: cards, start: 'top 80%' } });
+          tl.from('.buy__card', { y: 80, autoAlpha: 0, rotationX: -12, transformPerspective: 900, duration: 1, stagger: 0.12, ease: 'expo.out' })
+            .from('.buy__days-fill', { scaleX: 0, duration: 1.4, ease: 'expo.out' }, 0.4)
+            .add(() => root.current?.classList.add('is-lit'), 0.6);
+          countUp(tl, cards, 0.3, 1.2);
+        }
+        if (root.current.querySelector('.buy__preview')) {
+          gsap.from('.buy__preview', { y: 60, autoAlpha: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.buy__preview', start: 'top 85%' } });
+        }
+        if (root.current.querySelector('.buy__swatch')) gsap.from('.buy__swatch', { y: 20, autoAlpha: 0, stagger: 0.06, duration: 0.6, ease: 'back.out(2)', scrollTrigger: { trigger: '.buy__colors', start: 'top 90%' } });
       });
       mm.add('(prefers-reduced-motion: reduce)', () => root.current.classList.add('is-lit'));
       return () => mm.revert();
@@ -102,7 +111,7 @@ export default function Buy({ bike }) {
                     aria-checked={color === c.name}
                     aria-label={c.name}
                     className={`buy__swatch${color === c.name ? ' is-on' : ''}`}
-                    style={{ '--c': c.hex }}
+                    style={swatchStyle(c)}
                     onClick={() => setColor(c.name)}
                   />
                 ))}
@@ -110,6 +119,25 @@ export default function Buy({ bike }) {
             </div>
           )}
         </div>
+
+        {shownPhoto && (
+          <figure className="buy__preview">
+            {colorPhotos.map((c) => (
+              <img
+                key={c.name}
+                src={assetUrl(c.image)}
+                alt={`Voltshark ${bike.name} in ${c.name.toLowerCase()}`}
+                className={c === shownPhoto ? 'is-on' : ''}
+                loading="lazy"
+                draggable="false"
+              />
+            ))}
+            <figcaption>
+              <span className="buy__preview-dot" style={swatchStyle(shownPhoto)} aria-hidden="true" />
+              {shownPhoto.name}
+            </figcaption>
+          </figure>
+        )}
 
         {options.length ? (
           <div className="buy__cards" style={{ '--n': options.length }}>

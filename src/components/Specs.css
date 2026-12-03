@@ -40,6 +40,6 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 42%), var(--c);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 42%), linear-gradient(135deg, var(--c) 0 56%, var(--c2, var(--c)) 56% 100%);
   box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 4px var(--black), 0 0 0 5px var(--line);
 }

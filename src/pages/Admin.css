@@ -123,16 +123,34 @@
 .astock legend { padding: 0 6px; font-family: var(--font-display); font-weight: 800; font-size: 18px; text-transform: uppercase; color: var(--gold); }
 
 .acolors { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.acolors li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.acolors li { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.acolors__pair { position: relative; display: flex; align-items: center; gap: 6px; }
 .acolors__swatch {
   position: relative;
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.5), transparent 42%), var(--c);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.5), transparent 42%), linear-gradient(135deg, var(--c) 0 56%, var(--c2, var(--c)) 56% 100%);
   box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 4px var(--graphite), 0 0 0 5px var(--line);
   cursor: pointer;
 }
+.acolors__accent {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c2);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  color: var(--asphalt);
+  font-size: 16px;
+  cursor: pointer;
+}
+.acolors__accent.is-empty { background: none; border: 1px dashed var(--line-strong); box-shadow: none; }
+.acolors__accent input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.acolors__clear { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: var(--asphalt); cursor: pointer; }
+.acolors__clear:hover { color: #ff8a8e; }
 .acolors__swatch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
 .aphotos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
@@ -271,8 +289,8 @@
   .admin__save.is-idle { translate: 0 calc(100% + 20px); }
   .admin__status { flex-basis: 100%; }
   .admin__save .abtn { flex: 1; }
-  .acolors li { grid-template-columns: auto minmax(0, 1fr); }
-  .acolors li .abtn { grid-column: 1 / -1; }
+  .acolors li { grid-template-columns: auto minmax(0, 1fr); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .acolors li select, .acolors li .abtn { grid-column: 1 / -1; }
   .ahot__list li { grid-template-columns: auto minmax(0, 1fr); }
   .ahot__list li .abtn { grid-column: 2; justify-self: start; }
 }

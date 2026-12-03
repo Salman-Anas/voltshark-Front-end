@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { gsap, useGSAP } from '../lib/motion.js';
-import { decimalsOf, formatHours, formatPrice } from '../lib/bikes.js';
+import { decimalsOf, formatHours, formatPrice, swatchStyle } from '../lib/bikes.js';
 import './Specs.css';
 
 function specsFor(bike) {
@@ -75,7 +75,7 @@ export default function Specs({ bike }) {
                 <small>{bike.colors.map((c) => c.name).join(', ')}</small>
               </dt>
               <dd className="specs__value specs__swatches">
-                {bike.colors.map((c) => <span key={c.name} className="specs__swatch" style={{ '--c': c.hex }} title={c.name} />)}
+                {bike.colors.map((c) => <span key={c.name} className="specs__swatch" style={swatchStyle(c)} title={c.name} />)}
               </dd>
             </div>
           )}
